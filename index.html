@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hydration Hub | Fluid Intake Tracker</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-gray-100 dark:bg-gray-900 text-gray-800 dark:text-gray-200 transition-colors duration-300">
+
+    <div class="container mx-auto p-4 sm:p-6 md:p-8 max-w-2xl">
+        
+        <!-- Header -->
+        <header class="text-center mb-8 relative">
+            <h1 class="text-4xl font-bold text-blue-600 dark:text-blue-500">Hydration Hub</h1>
+            <p class="text-gray-500 dark:text-gray-400 mt-2">Your daily fluid intake tracker.</p>
+            <!-- Dark Mode Toggle -->
+            <button id="theme-toggle" type="button" class="absolute top-0 right-0 text-gray-500 dark:text-gray-400 hover:bg-gray-200 dark:hover:bg-gray-700 focus:outline-none focus:ring-4 focus:ring-gray-200 dark:focus:ring-gray-700 rounded-lg text-sm p-2.5">
+                <svg id="theme-toggle-dark-icon" class="hidden w-5 h-5" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path></svg>
+                <svg id="theme-toggle-light-icon" class="hidden w-5 h-5" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" fill-rule="evenodd" clip-rule="evenodd"></path></svg>
+            </button>
+        </header>
+
+        <main class="space-y-6">
+            <!-- Main Progress Visual -->
+            <div class="bg-white dark:bg-gray-800 p-6 rounded-2xl shadow-lg flex flex-col md:flex-row items-center justify-between gap-6">
+                <div class="relative w-32 h-48 border-4 border-gray-300 dark:border-gray-600 rounded-t-3xl rounded-b-lg flex items-end">
+                    <div id="glass-fill" class="glass-fill w-full bg-blue-400 rounded-t-2xl" style="height: 0%;"></div>
+                    <div class="absolute inset-0 flex items-center justify-center">
+                        <span id="progress-percentage" class="text-2xl font-bold text-white drop-shadow-md">0%</span>
+                    </div>
+                </div>
+                <div class="flex-1 text-center md:text-left">
+                    <h2 class="text-xl font-semibold dark:text-white">Today's Progress</h2>
+                    <p class="text-gray-600 dark:text-gray-300"><span id="current-intake">0</span> / <span id="goal-intake">2000</span> ml</p>
+                    <div class="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-4 mt-3 overflow-hidden">
+                        <div id="progress-bar" class="progress-bar-fill bg-blue-500 h-4 rounded-full" style="width: 0%"></div>
+                    </div>
+                    <p id="congrats-message" class="text-green-500 dark:text-green-400 font-semibold mt-2 hidden">Goal Achieved! Well done!</p>
+                </div>
+            </div>
+
+            <!-- Goal Calculator -->
+            <div class="bg-white dark:bg-gray-800 p-6 rounded-2xl shadow-lg">
+                <h3 class="font-semibold text-lg mb-3 dark:text-white">Personalized Goal Calculator</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <label for="weight-input" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Your Weight (kg)</label>
+                        <input type="number" id="weight-input" class="w-full p-3 border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none" placeholder="e.g., 70">
+                    </div>
+                    <div>
+                        <label for="activity-level" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Activity Level</label>
+                        <select id="activity-level" class="w-full p-3 border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                            <option value="1">Sedentary (little or no exercise)</option>
+                            <option value="1.2">Lightly Active (light exercise/sports 1-3 days/week)</option>
+                            <option value="1.4">Moderately Active (moderate exercise/sports 3-5 days/week)</option>
+                            <option value="1.6">Very Active (hard exercise/sports 6-7 days a week)</option>
+                        </select>
+                    </div>
+                </div>
+                <button id="calculate-goal-btn" class="w-full mt-4 bg-blue-600 text-white font-bold py-3 rounded-lg hover:bg-blue-700 transition-colors">Calculate & Set Goal</button>
+            </div>
+
+            <!-- Add Drink Section -->
+            <div class="bg-white dark:bg-gray-800 p-6 rounded-2xl shadow-lg">
+                <h3 class="font-semibold text-lg mb-4 dark:text-white">Log a Drink</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <label for="amount-input" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Amount (ml)</label>
+                        <input type="number" id="amount-input" value="250" class="w-full p-3 border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Type</label>
+                        <div id="drink-options" class="flex items-center gap-3 p-1 bg-gray-100 dark:bg-gray-700 rounded-lg">
+                            <button data-drink="water" class="drink-icon flex-1 p-2 rounded-lg bg-white dark:bg-gray-600 shadow transition-transform drink-icon-selected" title="Water">💧</button>
+                            <button data-drink="coffee" class="drink-icon flex-1 p-2 rounded-lg bg-white dark:bg-gray-600 shadow transition-transform" title="Coffee">☕</button>
+                            <button data-drink="tea" class="drink-icon flex-1 p-2 rounded-lg bg-white dark:bg-gray-600 shadow transition-transform" title="Tea">🍵</button>
+                            <button data-drink="juice" class="drink-icon flex-1 p-2 rounded-lg bg-white dark:bg-gray-600 shadow transition-transform" title="Juice">🧃</button>
+                        </div>
+                    </div>
+                </div>
+                <button id="add-drink-btn" class="w-full mt-4 bg-green-500 text-white font-bold py-3 rounded-lg hover:bg-green-600 transition-colors">Add Drink</button>
+            </div>
+
+            <!-- Hydration Reminders -->
+            <div class="bg-white dark:bg-gray-800 p-6 rounded-2xl shadow-lg">
+                <h3 class="font-semibold text-lg mb-3 dark:text-white">Hydration Reminders</h3>
+                <div class="flex items-center gap-4">
+                    <input type="number" id="reminder-interval" value="60" class="w-full p-3 border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none" placeholder="Minutes">
+                    <button id="toggle-reminders-btn" class="bg-purple-600 text-white font-semibold px-6 py-3 rounded-lg hover:bg-purple-700 transition-colors whitespace-nowrap">Enable Reminders</button>
+                </div>
+                <p id="reminder-status" class="text-sm text-gray-500 dark:text-gray-400 mt-3 text-center">Reminders are currently disabled.</p>
+            </div>
+
+            <!-- History Log -->
+            <div class="bg-white dark:bg-gray-800 p-6 rounded-2xl shadow-lg">
+                <div class="flex justify-between items-center mb-3">
+                    <h3 class="font-semibold text-lg dark:text-white">Today's Log</h3>
+                    <button id="reset-day-btn" class="text-sm text-red-500 hover:text-red-700 font-medium">Reset Day</button>
+                </div>
+                <ul id="history-list" class="space-y-3 max-h-60 overflow-y-auto pr-2">
+                    <li id="empty-log-message" class="text-center text-gray-500 dark:text-gray-400 py-4">No drinks logged yet.</li>
+                </ul>
+            </div>
+        </main>
+    </div>
+
+    <!-- Custom Confirmation Modal -->
+    <div id="confirmation-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 hidden">
+        <div class="modal-bg absolute inset-0 bg-black/50"></div>
+        <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-xl p-6 w-full max-w-sm z-10">
+            <h2 class="text-lg font-bold mb-4">Are you sure?</h2>
+            <p class="text-gray-600 dark:text-gray-300 mb-6">This will reset all of today's logged drinks and progress. This action cannot be undone.</p>
+            <div class="flex justify-end gap-3">
+                <button id="modal-cancel-btn" class="px-4 py-2 bg-gray-200 dark:bg-gray-600 rounded-lg hover:bg-gray-300 dark:hover:bg-gray-500">Cancel</button>
+                <button id="modal-confirm-btn" class="px-4 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700">Yes, Reset</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
